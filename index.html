@@ -68,7 +68,7 @@ SPDX-License-Identifier: MIT
 </style><style id="printStyle"></style></head><body>
 <header><div class="brand"><h1>uBag · Калькулятор пакетов</h1><p>Раскрой · сборка · скотч</p></div><div class="header-actions"><button id="openHistory" type="button">История</button><button id="openFormulas" type="button">Формулы</button><span>Локальный режим</span></div></header>
 <div class="shell" id="app" data-page="params"><aside class="side">
-<section class="card pad params" id="paramPanel"><div class="head"><h2>Параметры пакета</h2><button class="small" id="reset">Сбросить</button></div><form id="params" novalidate><div class="group"><h3>Размеры пакета</h3><div class="fields key-fields" id="sizeFields"></div></div><div class="group"><h3>Заказ</h3><div class="fields order-fields" id="orderFields"></div></div><div class="group advanced"><button type="button" id="openSettings" class="wide-setting">Дополнительные параметры <span>›</span></button><p class="muted" id="buildSummary"></p><p class="muted" id="tapeSummary"></p><p class="muted" id="limitSummary"></p><div class="limit-side" id="limitSide" hidden></div></div><dialog id="settingsDialog"><div class="dialog-head"><h2>Дополнительные параметры</h2><button type="button" data-close="settingsDialog" aria-label="Закрыть">×</button></div><div class="dialog-body"><div class="group"><h3>Конструкция и выпуски</h3><div class="fields" id="buildFields"></div></div><div class="group"><h3>Скотч</h3><div class="fields" id="tapeFields"></div></div><div class="group"><h3>Максимальная развёртка с выпусками</h3><div class="fields" id="limitFields"></div><p class="muted">0 мм отключает ограничение по выбранной стороне.</p></div></div><div class="dialog-footer"><button type="button" class="primary" data-close="settingsDialog">Готово</button></div></dialog></form><button class="primary fullbtn" id="save">Сохранить расчёт в историю</button><p id="notice" hidden></p></section>
+<section class="card pad params" id="paramPanel"><div class="head"><h2>Параметры пакета</h2><button class="small" id="reset">Сбросить</button></div><form id="params" novalidate><div class="group"><h3>Размеры пакета</h3><div class="fields key-fields" id="sizeFields"></div></div><div class="group"><h3>Заказ</h3><div class="fields order-fields" id="orderFields"></div></div><div class="group advanced"><button type="button" id="openSettings" class="wide-setting">Дополнительные параметры <span>›</span></button><p class="muted" id="buildSummary"></p><p class="muted" id="tapeSummary"></p><p class="muted" id="limitSummary"></p><div class="limit-side" id="limitSide" hidden></div></div><dialog id="settingsDialog"><div class="dialog-head"><h2>Дополнительные параметры</h2><button type="button" data-close="settingsDialog" aria-label="Закрыть">×</button></div><div class="dialog-body"><div class="group"><h3>Конструкция и выпуски</h3><div class="fields" id="buildFields"></div></div><div class="group"><h3>Скотч</h3><div class="fields" id="tapeFields"></div></div><div class="group"><h3>Максимальная развёртка с выпусками</h3><div class="fields" id="limitFields"></div><p class="muted">0 мм отключает ограничение по выбранной стороне. Учитывается поворот детали на 90°.</p></div></div><div class="dialog-footer"><button type="button" class="primary" data-close="settingsDialog">Готово</button></div></dialog></form><button class="primary fullbtn" id="save">Сохранить расчёт в историю</button><p id="notice" hidden></p></section>
 <dialog id="historyDialog"><div class="dialog-head"><h2>История</h2><button type="button" data-close="historyDialog" aria-label="Закрыть">×</button></div><section class="pad history"><div class="head"><h2>История расчётов</h2><button class="small" id="clearHistory">Очистить</button></div><div id="history" class="hist"></div><p class="muted">История хранится только в этом браузере. Очистка данных браузера, смена браузера или перемещение файла могут удалить или скрыть пресеты. На расчёты это не влияет.</p><div class="actions"><button id="exportHistory">Скачать копию</button><button id="importHistory">Восстановить</button><input type="file" id="historyFile" accept=".json,application/json" hidden></div></section></dialog></aside>
 <main class="main"><section class="card pad result" id="report" aria-live="polite"><div class="head report-head"><h2>Отчёт для подрядчика</h2><div class="report-head-tools"><span class="status" id="state">Расчёт по таблице</span></div></div><div class="report-codes" id="reportCodes"></div><div class="report-secondary" id="reportSecondary"></div><div class="metrics"><div class="metric"><div class="metric-label">На 1 пакет</div><div class="big" id="oneMet">–</div><div class="sub" id="oneMm">–</div><div class="roll"><i></i><div id="oneRoll">–</div></div></div><div class="metric total"><div class="metric-label" id="totalLabel">На тираж</div><div class="big" id="totalMet">–</div><div class="sub" id="totalMm">–</div><div class="roll"><i></i><div id="totalRoll">–</div></div><div class="exact-roll" id="exactRoll">–</div></div></div><div class="report-bottom"><div class="report-bottom-actions"><button id="printReport" class="small print-button" title="Печать отчёта / PDF">Печать</button><button id="copyReport" class="primary copy-pulse">Копировать отчёт</button></div><div class="report-bottom-text"><div class="report-extra" id="reportExtra"></div><div class="report-legend">Т – тираж, Ш – ширина, В – высота, Б – боковина, Ч – число частей, КС – клапан склейки, КР – клапан под ручки, ВО – выпуск под обрез, УР – скотч усиления ручки, ДБ – длина бобины, ДН – высота дна. Размеры в мм, тираж в шт., длина бобины в м.</div></div></div><p id="reportNotice" hidden></p></section>
 <div class="alert-strip" id="alertStrip" hidden><div class="warn" id="warning" role="alert" hidden></div><div class="warn limit-warning" id="limitWarning" role="alert" hidden></div></div>
@@ -113,7 +113,10 @@ function calculate(p){
  const {W,H,D,twoParts,hem,handleReinf,rollLength,tirage,bleed,glueFlap}=p;
  const E=Math.ceil(2*D/3), F=Math.ceil(hem+H+2*D/3), G=handleReinf, Hbottom=Math.ceil(2*Math.SQRT2*E+W-2*E), I=2*(G+Hbottom)+F*(twoParts+1), J=I/1000,rollsBag=Math.ceil(J/rollLength),I_total=I*tirage,J_total=I_total/1000,rollsTotal=Math.ceil(J_total/rollLength);
  const n=twoParts+1,panelW=(twoParts?1:2)*(W+D),netW=panelW+glueFlap,netH=hem+H+E,fullW=netW+bleed,fullH=netH+2*bleed;
- const overW=p.maxW>0&&fullW>p.maxW,overH=p.maxH>0&&fullH>p.maxH;return {E,F,G,Hbottom,I,J,rollsBag,I_total,J_total,rollsTotal,n,panelW,netW,netH,fullW,fullH,warning:2*E>W,overW,overH};
+ const normalW=p.maxW>0&&fullW>p.maxW,normalH=p.maxH>0&&fullH>p.maxH;
+ const turnedW=p.maxW>0&&fullH>p.maxW,turnedH=p.maxH>0&&fullW>p.maxH;
+ const rotated=(normalW||normalH)&&!turnedW&&!turnedH,overW=!rotated&&normalW,overH=!rotated&&normalH;
+ return {E,F,G,Hbottom,I,J,rollsBag,I_total,J_total,rollsTotal,n,panelW,netW,netH,fullW,fullH,warning:2*E>W,overW,overH,rotated};
 }
 function validate(p){const errors={};for(const [k,,,kind] of SPEC){const v=p[k];if(!Number.isFinite(v))errors[k]='Введите число.';else if(kind==='pos'&&v<=0)errors[k]='Должно быть больше 0.';else if(kind==='nonneg'&&v<0)errors[k]='Не может быть меньше 0.';else if(kind==='int'&&(!Number.isSafeInteger(v)||v<1))errors[k]='Целое число от 1.';else if((kind==='select'||kind==='side')&&v!==0&&v!==1)errors[k]='Выберите один вариант.';else if(Math.abs(v)>Number.MAX_SAFE_INTEGER)errors[k]='Слишком большое значение.'}return errors}
 function safe(r){return Object.values(r).every(v=>typeof v!=='number'||Number.isFinite(v)&&Math.abs(v)<=Number.MAX_SAFE_INTEGER)}
@@ -141,29 +144,38 @@ function refresh(e){if(e?.target?.id&&SPEC.some(spec=>spec[0]===e.target.id))las
  $('oneRoll').innerHTML='<strong>'+ints(r.rollsBag)+'</strong> '+noun(r.rollsBag)+' · справочно, минимум';
  $('totalRoll').innerHTML='<strong>'+ints(r.rollsTotal)+'</strong> '+noun(r.rollsTotal)+' по '+fmt(p.rollLength)+' м · целых';put('totalLabel','Всего скотча · '+ints(p.tirage)+' шт');
  put('quantity',r.n===2?'× 2 одинаковые':'1 деталь');put('flatSize',dims(r.netW,r.netH));put('bleedSize',fmt(p.bleed)+' мм · без выпуска '+(p.glueSide?'справа':'слева'));put('glueLabel','Клапан '+(p.glueSide?'справа':'слева'));put('fullSize',dims(r.fullW,r.fullH));put('glueSize',fmt(p.glueFlap)+' мм');$('multiRow').hidden=r.n===1;put('multiSize',dims(r.fullW*r.n,r.fullH)+' с выпусками; '+dims(r.netW*r.n,r.netH)+' без выпусков');
- put('bagSize',fmt(p.W)+' × '+fmt(p.H)+' × '+fmt(p.D)+' мм');put('baseSize',mm(r.E));put('hemSize',fmt(p.hem)+' мм');renderReport(p,r);if(r.overW||r.overH){put('state','Не помещается');$('state').classList.add('limit-status')}
+ put('bagSize',fmt(p.W)+' × '+fmt(p.H)+' × '+fmt(p.D)+' мм');put('baseSize',mm(r.E));put('hemSize',fmt(p.hem)+' мм');renderReport(p,r);if(r.overW||r.overH){put('state','Не помещается');$('state').classList.add('limit-status')}else if(r.rotated)put('state','● Помещается при повороте 90°');
  const rows=[['E – высота дна','⌈2 × '+fmt(p.D)+' / 3⌉ = '+mm(r.E)],['F – сборка части','⌈'+fmt(p.hem)+' + '+fmt(p.H)+' + 2 × '+fmt(p.D)+' / 3⌉ = '+mm(r.F)],['G – усиление ручки',fmt(r.G)+' мм'],['Hbottom – скотч под дно','⌈2 × √2 × '+fmt(r.E)+' + '+fmt(p.W)+' − 2 × '+fmt(r.E)+'⌉ = '+mm(r.Hbottom)],['I – скотч на пакет','2 × ('+fmt(r.G)+' + '+fmt(r.Hbottom)+') + '+fmt(r.F)+' × '+r.n+' = '+fmt(r.I)+' мм'],['J – метры на пакет',fmt(r.I)+' / 1 000 = '+fmt(r.J)+' м'],['Iₜ – скотч на тираж',fmt(r.I)+' × '+ints(p.tirage)+' = '+fmt(r.I_total)+' мм'],['Jₜ – метры на тираж',fmt(r.I_total)+' / 1 000 = '+fmt(r.J_total)+' м'],['Бобины на тираж','⌈'+fmt(r.J_total)+' / '+fmt(p.rollLength)+'⌉ = '+ints(r.rollsTotal)+' '+noun(r.rollsTotal)],['Развёртка','Высота: '+fmt(p.hem)+' + '+fmt(p.H)+' + '+fmt(r.E)+' = '+fmt(r.netH)+' мм; ширина: '+(p.twoParts?'':'2 × ')+'('+fmt(p.W)+' + '+fmt(p.D)+') + '+fmt(p.glueFlap)+' = '+fmt(r.netW)+' мм']];
- $('formulas').replaceChildren(...rows.map(([a,b])=>{const d=document.createElement('div'),t=document.createElement('strong'),s=document.createElement('span');d.className='formula';t.textContent=a;s.textContent=b;d.append(t,s);return d}));render2D(p,r);if(three)three.update(p,r);else drawFallback(p,r);console.info('[Пакеты] Пересчёт', {поле:lastChanged,параметры:{...p},развёртка:{ширина:r.fullW,высота:r.fullH},скотчМ:r.J_total,бобины:r.rollsTotal,превышение:r.overW||r.overH});
+ $('formulas').replaceChildren(...rows.map(([a,b])=>{const d=document.createElement('div'),t=document.createElement('strong'),s=document.createElement('span');d.className='formula';t.textContent=a;s.textContent=b;d.append(t,s);return d}));render2D(p,r);if(three)three.update(p,r);else drawFallback(p,r);console.info('[Пакеты] Пересчёт', {поле:lastChanged,параметры:{...p},развёртка:{ширина:r.fullW,высота:r.fullH},скотчМ:r.J_total,бобины:r.rollsTotal,превышение:r.overW||r.overH,поворот90:r.rotated});
 }
 const fieldNames=Object.fromEntries(SPEC.map(([k,name])=>[k,name]));
 const widthFields=new Set(['W','D','twoParts','glueFlap','bleed','maxW']),heightFields=new Set(['H','D','hem','bleed','maxH']);
 function maxHint(p,r,k){
- const m=p.twoParts?1:2, bounds=[],wOn=p.maxW>0,hOn=p.maxH>0;
- if(k==='maxW')return 'Мин. '+fmt(r.fullW)+' мм (необходимый лимит)';
- if(k==='maxH')return 'Мин. '+fmt(r.fullH)+' мм (необходимый лимит)';
- if(k==='twoParts'){const alt=calculate({...p,twoParts:1});return !alt.overW?'Выберите 2 части':'Даже 2 части не помещаются по ширине'}
- if(wOn){if(k==='W')bounds.push((p.maxW-p.glueFlap-p.bleed)/m-p.D);if(k==='D')bounds.push((p.maxW-p.glueFlap-p.bleed)/m-p.W);if(k==='glueFlap')bounds.push(p.maxW-r.panelW-p.bleed);if(k==='bleed')bounds.push(p.maxW-r.netW)}
- if(hOn){if(k==='H')bounds.push(p.maxH-p.hem-r.E-2*p.bleed);if(k==='D')bounds.push(1.5*Math.floor(p.maxH-p.hem-p.H-2*p.bleed));if(k==='hem')bounds.push(p.maxH-p.H-r.E-2*p.bleed);if(k==='bleed')bounds.push((p.maxH-r.netH)/2)}
- if(!bounds.length)return 'Без ограничения';
- const max=Math.min(...bounds),positive=['W','H','D'].includes(k);
- if(max<0||(positive&&max<=0))return 'Нет допустимого значения при остальных параметрах';
- let value=Math.floor((max+1e-9)*100)/100;
- if(positive&&value<=0)return 'Допустимый размер меньше 0,01 мм';
- // Recheck the affected axes with the exact production formula after rounding down.
- const test=v=>{const rr=calculate({...p,[k]:v});return (!widthFields.has(k)||!rr.overW)&&(!heightFields.has(k)||!rr.overH)};
- if(!test(value)&&value>=.01)value=Math.round((value-.01)*100)/100;
- if(!test(value)||(positive&&value<=0))return 'Нет допустимого значения при остальных параметрах';
- return 'Макс. '+fmt(value)+' мм';
+ const m=p.twoParts?1:2,positive=['W','H','D'].includes(k);
+ const fits=(w,h,lw,lh)=>(!lw||w<=lw)&&(!lh||h<=lh);
+ if(k==='maxW'||k==='maxH'){
+  const w=k==='maxW',other=w?p.maxH:p.maxW,values=[];
+  if(!other||(w?r.fullH:r.fullW)<=other)values.push(w?r.fullW:r.fullH);
+  if(!other||(w?r.fullW:r.fullH)<=other)values.push(w?r.fullH:r.fullW);
+  return values.length?'Мин. '+fmt(Math.min(...values))+' мм (необходимый лимит)':'Мин. '+fmt(w?r.fullW:r.fullH)+' мм (проверьте второй лимит)';
+ }
+ if(k==='twoParts'){const alt=calculate({...p,twoParts:1});return !alt.overW&&!alt.overH?'Выберите 2 части':'Даже 2 части не помещаются'}
+ function bound(lw,lh,requireBoth){
+  const bounds=[];
+  if(requireBoth&&((lw&&!widthFields.has(k)&&r.fullW>lw)||(lh&&!heightFields.has(k)&&r.fullH>lh)))return null;
+  if(lw){if(k==='W')bounds.push((lw-p.glueFlap-p.bleed)/m-p.D);if(k==='D')bounds.push((lw-p.glueFlap-p.bleed)/m-p.W);if(k==='glueFlap')bounds.push(lw-r.panelW-p.bleed);if(k==='bleed')bounds.push(lw-r.netW)}
+  if(lh){if(k==='H')bounds.push(lh-p.hem-r.E-2*p.bleed);if(k==='D')bounds.push(1.5*Math.floor(lh-p.hem-p.H-2*p.bleed));if(k==='hem')bounds.push(lh-p.H-r.E-2*p.bleed);if(k==='bleed')bounds.push((lh-r.netH)/2)}
+  if(!bounds.length)return Infinity;
+  let max=Math.min(...bounds);if(max<0||(positive&&max<=0))return null;
+  let value=Math.floor((max+1e-9)*100)/100;
+  const test=v=>{const rr=calculate({...p,[k]:v});return fits(rr.fullW,rr.fullH,requireBoth||widthFields.has(k)?lw:0,requireBoth||heightFields.has(k)?lh:0)};
+  if(!test(value)&&value>=.01)value=Math.round((value-.01)*100)/100;
+  return test(value)&&(!positive||value>0)?value:null;
+ }
+ const choices=[bound(p.maxW,p.maxH,true),bound(p.maxH,p.maxW,true)].filter(v=>v!==null);
+ if(choices.length){const max=Math.max(...choices);return max===Infinity?'Без ограничения':'Макс. '+fmt(max)+' мм'}
+ const partial=bound(p.maxW,p.maxH,false);
+ return partial!==null&&partial!==Infinity?'Макс. '+fmt(partial)+' мм (проверьте остальные параметры)':'Нет допустимого значения при остальных параметрах';
 }
 function checkLimits(p,r,prev,errors){
  for(const [k] of SPEC){$('field_'+k).classList.remove('limit-cause');if($('limit_hint_'+k))put('limit_hint_'+k,'')}
@@ -172,10 +184,12 @@ function checkLimits(p,r,prev,errors){
  if(!r){$('alertStrip').hidden=true;return}
  if(!r.overW)causeW=null;else if(lastChanged&&widthFields.has(lastChanged)&&(!prev||!prev.overW||prev.fullW!==r.fullW||lastChanged==='maxW'))causeW=lastChanged;
  if(!r.overH)causeH=null;else if(lastChanged&&heightFields.has(lastChanged)&&(!prev||!prev.overH||prev.fullH!==r.fullH||lastChanged==='maxH'))causeH=lastChanged;
+ // A limit change can invalidate the previously fitting rotated orientation.
+ if((r.overW||r.overH)&&prev?.rotated&&lastChanged&&(widthFields.has(lastChanged)||heightFields.has(lastChanged))){if(r.overW&&!causeW)causeW=lastChanged;if(r.overH&&!causeH)causeH=lastChanged}
  const issues=[];
  if(r.overW)issues.push('ширина '+fmt(r.fullW)+' > '+fmt(p.maxW)+' мм (+'+fmt(r.fullW-p.maxW)+' мм)'+(causeW?' · '+fieldNames[causeW]+': '+maxHint(p,r,causeW):''));
  if(r.overH)issues.push('высота '+fmt(r.fullH)+' > '+fmt(p.maxH)+' мм (+'+fmt(r.fullH-p.maxH)+' мм)'+(causeH?' · '+fieldNames[causeH]+': '+maxHint(p,r,causeH):''));
- if(issues.length){const msg='Развёртка не помещается: '+issues.join('; ')+'.';put('limitWarning',msg);put('limitSide',msg);$('limitWarning').hidden=false;$('limitSide').hidden=false;for(const k of new Set([causeW,causeH].filter(Boolean))){$('field_'+k).classList.add('limit-cause');if($('limit_hint_'+k))put('limit_hint_'+k,maxHint(p,r,k));if($('field_'+k).closest('dialog'))$('openSettings').classList.add('limit-trigger')}console.warn('[Пакеты] Превышение допустимой развёртки',{поле:lastChanged,ширина:r.fullW,высота:r.fullH,лимит:[p.maxW,p.maxH],причинаШ: causeW,причинаВ:causeH})}
+ if(issues.length){const msg='Развёртка не помещается даже при повороте 90°: '+issues.join('; ')+'.';put('limitWarning',msg);put('limitSide',msg);$('limitWarning').hidden=false;$('limitSide').hidden=false;for(const k of new Set([causeW,causeH].filter(Boolean))){$('field_'+k).classList.add('limit-cause');if($('limit_hint_'+k))put('limit_hint_'+k,maxHint(p,r,k));if($('field_'+k).closest('dialog'))$('openSettings').classList.add('limit-trigger')}console.warn('[Пакеты] Превышение допустимой развёртки',{поле:lastChanged,ширина:r.fullW,высота:r.fullH,лимит:[p.maxW,p.maxH],причинаШ: causeW,причинаВ:causeH})}
  $('alertStrip').hidden=!issues.length&&!r.warning;
 }
 const ratioFmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(Math.ceil(n*1000)/1000);
@@ -185,7 +199,7 @@ function reportCodes(p,r){return [['Т',ints(p.tirage),'шт'],['Ш',fmt(p.W),'�
 function reportText(p,r){
  const code=reportCodes(p,r).map(([k,v])=>k==='Ч'?'Ч'+v:k+'-'+v).join('  ');
  const lines=['ОТЧЁТ ДЛЯ СБОРКИ ПАКЕТОВ',code,'КС: '+sideName(p)+' · ВО-'+fmt(p.bleed)+' · УР-'+fmt(p.handleReinf)+' · ДБ-'+fmt(p.rollLength)+' · ДН-'+fmt(r.E),'','На 1 пакет: '+mm(r.I)+' = '+met(r.I)+' м','ВСЕГО СКОТЧА: '+met(r.I_total)+' м','Всего бобин (расчётное): '+ratioFmt(r.J_total/p.rollLength)+' шт. (до 0,001 вверх)','ЦЕЛЫХ БОБИН: '+ints(r.rollsTotal)+' шт. по '+fmt(p.rollLength)+' м','Скотч на сборку: '+mm(r.F)+' × '+r.n+'; усиление ручек: '+fmt(r.G)+' мм × 2; дно: '+mm(r.Hbottom)+' × 2','Деталей на тираж: '+ints(p.tirage*r.n)+' шт. ('+r.n+' на пакет)','Размер детали: '+dims(r.netW,r.netH)+'; с выпусками: '+dims(r.fullW,r.fullH),'Выпуски: '+fmt(p.bleed)+' мм сверху, снизу и '+(p.glueSide?'слева':'справа')+(r.n===2?'; обе детали одинаковые':''),'','Т – тираж; Ш – ширина; В – высота; Б – боковина; Ч – число частей; КС – клапан склейки; КР – клапан под ручки; ВО – выпуск под обрез; УР – скотч усиления ручки; ДБ – длина бобины; ДН – высота дна. Размеры в мм; тираж в шт.; длина бобины в м.'];
- if(r.warning)lines.splice(2,0,'ВНИМАНИЕ: геометрия дна не помещается в ширину.');lines.splice(3,0,'Допустимый формат: '+(p.maxW?fmt(p.maxW):'без ограничения')+' × '+(p.maxH?fmt(p.maxH):'без ограничения')+' мм');if(r.overW||r.overH)lines.splice(2,0,'ВНИМАНИЕ: размер развёртки превышает допустимый формат.');
+ if(r.warning)lines.splice(2,0,'ВНИМАНИЕ: геометрия дна не помещается в ширину.');lines.splice(3,0,'Допустимый формат: '+(p.maxW?fmt(p.maxW):'без ограничения')+' × '+(p.maxH?fmt(p.maxH):'без ограничения')+' мм');if(r.overW||r.overH)lines.splice(2,0,'ВНИМАНИЕ: размер развёртки превышает допустимый формат даже при повороте 90°.');else if(r.rotated)lines.splice(2,0,'Развёртка помещается при повороте 90°: '+dims(r.fullH,r.fullW)+'.');
  return lines.join('\n');
 }
 function renderReport(p,r){
